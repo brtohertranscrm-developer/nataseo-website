@@ -65,7 +65,7 @@ const articles = [
 ]
 
 const colorMap = {
-  teal: { badge: 'bg-teal-50 text-teal-600', border: 'hover:border-teal-200' },
+  teal: { badge: 'bg-teal-50 text-teal-700', border: 'hover:border-teal-200' },
   gold: { badge: 'bg-gold-50 text-gold-600', border: 'hover:border-gold-200' },
 }
 
@@ -99,7 +99,7 @@ export default function Blog() {
         <div className="text-center mb-12 animate-on-scroll">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.blog.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.blog.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark-800 mb-4">
             {t.blog.h2a} <span className="text-gradient-teal">{t.blog.h2b}</span>

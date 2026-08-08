@@ -16,8 +16,9 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
   const c = t[pageKey]
 
   const [faqOpen, setFaqOpen] = useState(0)
-  const [formStatus, setFormStatus] = useState('idle') // idle | sending | sent
+  const [formStatus, setFormStatus] = useState('idle')
   const [form, setForm] = useState({ url: '', niche: '', whatsapp: '' })
+  const [consent, setConsent] = useState(false)
 
   const faqJsonLd = c?.faq?.items?.length
     ? {
@@ -38,10 +39,10 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
   const onSubmit = async (e) => {
     e.preventDefault()
     if (!c?.leadForm) return
-    if (!form.url || !form.whatsapp) return
+    if (!form.url || !form.whatsapp || !consent) return
     setFormStatus('sending')
     try {
-      await fetch('https://formspree.io/f/maqvwvlz', {
+      const response = await fetch('https://formspree.io/f/maqvwvlz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -49,12 +50,14 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
           phone: form.whatsapp,
           email: 'Tidak diisi (Lead dari Money Page)',
           service: c?.breadcrumb || pageKey,
+          consent: 'Setuju dihubungi terkait permintaan audit',
           message: `URL: ${form.url}\nNiche: ${form.niche || '-'}\nPermintaan: audit cepat + konsultasi.`,
         }),
       })
+      if (!response.ok) throw new Error('Form submission failed')
       setFormStatus('sent')
     } catch {
-      setFormStatus('sent')
+      setFormStatus('error')
     }
   }
 
@@ -102,7 +105,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
 
           <div className="grid lg:grid-cols-2 gap-10 items-start mb-14">
             <div>
-              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-5">
+              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-5">
                 <MapPin size={16} />
                 {c.badge}
               </div>
@@ -120,7 +123,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                   href={c.primaryCta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
                 >
                   {c.primaryCta.label} <ArrowRight size={18} />
                 </a>
@@ -154,7 +157,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {c.card.points.map((p) => (
                     <div key={p.title} className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
-                      <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                      <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-2">
                         {p.kicker}
                       </div>
                       <div className="text-base font-extrabold text-dark-800 mb-1">
@@ -174,7 +177,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                     href={c.primaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-colors"
                   >
                     {c.card.ctaBtn} <ArrowRight size={16} />
                   </a>
@@ -186,7 +189,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
           <section className="grid lg:grid-cols-3 gap-6 mb-16">
             {c.problems.map((p) => (
               <div key={p.title} className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
-                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{c.problemLabel}</div>
+                <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-2">{c.problemLabel}</div>
                 <h3 className="text-lg font-extrabold text-dark-800 mb-2">{p.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{p.desc}</p>
               </div>
@@ -209,7 +212,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {c.deliver.items.map((it) => (
                 <div key={it.title} className="bg-white rounded-2xl border border-gray-100 p-6">
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{it.kicker}</div>
+                  <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-2">{it.kicker}</div>
                   <div className="text-base font-extrabold text-dark-800 mb-2">{it.title}</div>
                   <div className="text-sm text-gray-600 leading-relaxed">{it.desc}</div>
                 </div>
@@ -220,7 +223,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
           {c.proof && (
             <section className="mt-16">
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-sm font-semibold">
+                <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold">
                   {c.proof.badge}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-dark-800 mt-4">{c.proof.h2}</h2>
@@ -240,7 +243,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
           {c.pricing && (
             <section className="mt-16">
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-sm font-semibold">
+                <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold">
                   {c.pricing.badge}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-dark-800 mt-4">{c.pricing.h2}</h2>
@@ -256,20 +259,20 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div className="text-lg font-extrabold text-dark-800">{p.name}</div>
                       {p.highlight && (
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-500 text-white">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 text-white">
                           {lang === 'id' ? 'Paling Diminati' : 'Most Popular'}
                         </span>
                       )}
                     </div>
                     <div className="flex items-baseline gap-1.5 mb-2">
                       <span className={`text-3xl font-extrabold ${p.highlight ? 'text-teal-600' : 'text-dark-800'}`}>{p.price}</span>
-                      <span className="text-sm font-semibold text-gray-400">{p.unit}</span>
+                      <span className="text-sm font-semibold text-gray-600">{p.unit}</span>
                     </div>
                     <div className="text-sm text-gray-600 mb-5">{p.bestFor}</div>
                     <ul className="space-y-2.5 mb-6">
                       {p.features.map((f) => (
                         <li key={f} className="flex items-start gap-2.5">
-                          <CheckCircle size={16} className={`flex-shrink-0 mt-0.5 ${p.highlight ? 'text-teal-500' : 'text-gray-400'}`} />
+                          <CheckCircle size={16} className={`flex-shrink-0 mt-0.5 ${p.highlight ? 'text-teal-500' : 'text-gray-600'}`} />
                           <span className="text-sm text-gray-700">{f}</span>
                         </li>
                       ))}
@@ -280,7 +283,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                       rel="noopener noreferrer"
                       className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold transition-colors ${
                         p.highlight
-                          ? 'bg-teal-500 hover:bg-teal-600 text-white shadow-md shadow-teal-500/25'
+                          ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-md shadow-teal-500/25'
                           : 'bg-gray-50 hover:bg-teal-50 text-dark-800 hover:text-teal-700 border border-gray-200 hover:border-teal-200'
                       }`}
                     >
@@ -289,7 +292,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-4 text-center">{c.pricing.note}</p>
+              <p className="text-xs text-gray-600 mt-4 text-center">{c.pricing.note}</p>
             </section>
           )}
 
@@ -308,7 +311,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                         href={c.primaryCta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-colors"
                       >
                         {c.leadForm.waBtn} <ExternalLink size={16} />
                       </a>
@@ -316,8 +319,11 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                   ) : (
                     <form onSubmit={onSubmit} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.url}</label>
+                        <label htmlFor={`${pageKey}-url`} className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.url}</label>
                         <input
+                          id={`${pageKey}-url`}
+                          name="website"
+                          type="url"
                           value={form.url}
                           onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
                           placeholder={c.leadForm.placeholder.url}
@@ -326,8 +332,10 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.niche}</label>
+                        <label htmlFor={`${pageKey}-niche`} className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.niche}</label>
                         <input
+                          id={`${pageKey}-niche`}
+                          name="niche"
                           value={form.niche}
                           onChange={(e) => setForm((f) => ({ ...f, niche: e.target.value }))}
                           placeholder={c.leadForm.placeholder.niche}
@@ -335,8 +343,11 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.whatsapp}</label>
+                        <label htmlFor={`${pageKey}-whatsapp`} className="block text-sm font-bold text-gray-700 mb-1.5">{c.leadForm.fields.whatsapp}</label>
                         <input
+                          id={`${pageKey}-whatsapp`}
+                          name="whatsapp"
+                          type="tel"
                           value={form.whatsapp}
                           onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))}
                           placeholder={c.leadForm.placeholder.whatsapp}
@@ -344,10 +355,35 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                           required
                         />
                       </div>
+                      <label className="flex items-start gap-3 text-sm text-gray-600">
+                        <input
+                          type="checkbox"
+                          name="consent"
+                          required
+                          checked={consent}
+                          onChange={(e) => setConsent(e.target.checked)}
+                          className="mt-1 h-4 w-4 accent-teal-600"
+                        />
+                        <span>
+                          {lang === 'id'
+                            ? 'Saya setuju data ini digunakan untuk menindaklanjuti permintaan audit sesuai'
+                            : 'I agree that this data may be used to follow up my audit request under the'}{' '}
+                          <Link to="/kebijakan-privasi" className="text-teal-700 font-semibold hover:underline">
+                            {lang === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy'}
+                          </Link>.
+                        </span>
+                      </label>
+                      {formStatus === 'error' && (
+                        <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
+                          {lang === 'id'
+                            ? 'Permintaan belum berhasil dikirim. Silakan coba lagi atau hubungi kami melalui WhatsApp.'
+                            : 'Your request could not be sent. Please try again or contact us on WhatsApp.'}
+                        </p>
+                      )}
                       <button
                         type="submit"
                         disabled={formStatus === 'sending'}
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-teal-500 hover:bg-teal-600 disabled:opacity-60 text-white font-extrabold rounded-xl transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white font-extrabold rounded-xl transition-colors"
                       >
                         {c.leadForm.submit} <ArrowRight size={16} />
                       </button>
@@ -376,7 +412,7 @@ export default function LocalSEOMoneyPage({ pageKey, canonicalUrl, canonicalPath
                             <div className="font-extrabold text-dark-800">{it.q}</div>
                             <ChevronDown
                               size={18}
-                              className={`flex-shrink-0 mt-0.5 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`}
+                              className={`flex-shrink-0 mt-0.5 text-gray-600 transition-transform ${open ? 'rotate-180' : ''}`}
                             />
                           </div>
                           {open && (

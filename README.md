@@ -1,16 +1,32 @@
-# React + Vite
+# NataSEO Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website React/Vite untuk `https://nataseo.asia`. Build produksi menghasilkan HTML prerender untuk setiap URL publik agar konten, metadata, canonical, dan structured data tersedia tanpa menunggu JavaScript.
 
-Currently, two official plugins are available:
+## Menjalankan lokal
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm ci
+npm run dev
+```
 
-## React Compiler
+## Pemeriksaan sebelum rilis
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+npm run check:routes
+npm audit --audit-level=high
+```
 
-## Expanding the ESLint configuration
+`npm run build` menghasilkan folder `dist/` yang siap dilayani sebagai static site. Jangan hanya mengunggah `dist/index.html`; seluruh isi `dist/`, termasuk direktori route, aset, `404.html`, `robots.txt`, dan `sitemap.xml`, harus ikut terunggah.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deploy VPS
+
+1. Pasang dependency dari lockfile dan jalankan seluruh pemeriksaan di atas.
+2. Salin isi `dist/` ke `/var/www/nataseo/dist/`.
+3. Pasang sertifikat TLS untuk `nataseo.asia` dan `www.nataseo.asia`.
+4. Sesuaikan lalu aktifkan [`deploy/nginx.conf.example`](deploy/nginx.conf.example).
+5. Pastikan URL tanpa trailing slash mengembalikan halaman yang benar, URL tidak dikenal mengembalikan HTTP 404, dan `https://www.nataseo.asia/*` diarahkan ke domain utama.
+6. Uji formulir konsultasi dan audit memakai data uji yang jelas sebelum menerima trafik publik.
+
+Formulir mengirim data ke Formspree. Kebijakan privasi tersedia di `/kebijakan-privasi`, dan semua formulir publik mewajibkan persetujuan pengguna.

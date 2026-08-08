@@ -999,10 +999,10 @@ const id = {
       { label: 'Kontak', href: '#contact' },
     ],
     resources: [
-      { label: 'Blog', href: '#' },
+      { label: 'Blog', href: '#blog' },
       { label: 'Case Study', href: '#portfolio' },
-      { label: 'Checklist SEO', href: '#' },
-      { label: 'Audit Gratis', href: '#contact' },
+      { label: 'Audit Gratis', href: '/free-seo-audit' },
+      { label: 'Kebijakan Privasi', href: '/kebijakan-privasi' },
     ],
     copyright: 'Hak cipta dilindungi.',
     madeWith: 'Dibuat dengan',
@@ -1033,26 +1033,22 @@ const id = {
 
   // SEO Audit Page
   audit: {
-    title: 'Quick Audit SEO Gratis',
-    subtitle: 'Cek kesehatan website Anda dalam hitungan detik',
-    desc: 'Masukkan URL website Anda dan dapatkan gambaran singkat tentang performa SEO, kecepatan, dan keamanan website Anda.',
+    title: 'Permintaan Audit SEO Gratis',
+    subtitle: 'Audit awal ditinjau oleh tim NataSEO',
+    desc: 'Kirim URL website Anda. Tim NataSEO akan meninjau SEO, performa, mobile, dan keamanan dasar lalu menghubungi Anda melalui WhatsApp maksimal 1 hari kerja.',
     urlPlaceholder: 'https://website-anda.com',
     namePlaceholder: 'Nama Anda',
     whatsappPlaceholder: 'Nomor WhatsApp Anda',
-    submitBtn: 'Mulai Audit Sekarang',
-    scanning: 'Sedang Menganalisis Website...',
-    scanSteps: ['Memeriksa Kecepatan...', 'Mengecek Meta Tags...', 'Menganalisis Mobile Responsiveness...', 'Menyusun Laporan...'],
-    resultTitle: 'Hasil Quick Audit',
-    resultDesc: 'Ini adalah hasil ringkas dari performa website Anda. Untuk laporan mendetail dan langkah perbaikan strategis, hubungi tim kami.',
-    metrics: {
-      performance: 'Performa & Kecepatan',
-      seo: 'SEO Dasar',
-      mobile: 'Mobile Friendly',
-      security: 'Keamanan (SSL)',
-    },
-    ctaTitle: 'Ingin Laporan Mendetail & Strategi Perbaikan?',
-    ctaDesc: 'Tim ahli kami siap membedah website Anda lebih dalam dan menyusun strategi SEO yang terbukti meningkatkan traffic.',
-    ctaBtn: 'Ambil Layanan Kami',
+    submitBtn: 'Kirim Permintaan Audit',
+    submitting: 'Mengirim Permintaan...',
+    consent: 'Saya setuju data ini digunakan untuk menindaklanjuti permintaan audit sesuai',
+    privacyLink: 'Kebijakan Privasi',
+    error: 'Permintaan belum berhasil dikirim. Silakan coba lagi atau hubungi kami melalui WhatsApp.',
+    resultTitle: 'Permintaan Audit Diterima',
+    resultDesc: 'Terima kasih. Ini bukan skor otomatis—tim NataSEO akan memeriksa website Anda terlebih dahulu agar hasil yang dikirim benar-benar sesuai kondisi website.',
+    ctaTitle: 'Butuh Respons Lebih Cepat?',
+    ctaDesc: 'Konfirmasikan permintaan melalui WhatsApp agar tim kami dapat segera menjadwalkan peninjauan.',
+    ctaBtn: 'Konfirmasi via WhatsApp',
   },
 
   // Audit Landing Page Extra Sections
@@ -1066,9 +1062,9 @@ const id = {
     ],
     faqTitle: 'Pertanyaan Seputar Audit',
     faqs: [
-      { q: 'Apakah ini benar-benar gratis?', a: 'Ya, 100% gratis. Anda akan mendapatkan skor performa awal tanpa biaya sepeserpun.' },
-      { q: 'Bagaimana jika skor saya merah/buruk?', a: 'Jangan khawatir! Kami akan memberikan rekomendasi perbaikan, atau Anda bisa menyewa tim NataSEO untuk memperbaikinya.' },
-      { q: 'Apa yang terjadi setelah saya mengisi form?', a: 'Anda akan langsung melihat skor singkat. Tim kami juga akan menghubungi Anda via WhatsApp untuk mengirimkan analisa lebih mendalam jika Anda mau.' },
+      { q: 'Apakah ini benar-benar gratis?', a: 'Ya. Audit awal dilakukan tanpa biaya dan tanpa kewajiban menggunakan layanan NataSEO.' },
+      { q: 'Apakah hasilnya dibuat otomatis?', a: 'Tidak. Tim kami meninjau website yang Anda kirim agar temuan dan rekomendasinya sesuai dengan kondisi nyata.' },
+      { q: 'Apa yang terjadi setelah saya mengisi form?', a: 'Tim kami akan memeriksa website lalu menghubungi Anda melalui WhatsApp maksimal 1 hari kerja.' },
     ]
   },
 }

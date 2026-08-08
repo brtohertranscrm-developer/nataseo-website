@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Send, CheckCircle, MessageSquare } from 'lucide-re
 import { useLanguage } from '../contexts/LanguageContext'
 import id from '../translations/id'
 import en from '../translations/en'
+import { Link } from 'react-router-dom'
 
 export default function Contact() {
   const sectionRef = useRef(null)
@@ -11,25 +12,32 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [consent, setConsent] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
   const handleSubmit = async e => {
     e.preventDefault()
+    if (!consent) return
+    setSubmitError(false)
     setLoading(true)
     try {
       const res = await fetch('https://formspree.io/f/maqvwvlz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          consent: 'Setuju dihubungi terkait permintaan konsultasi',
+        }),
       })
       if (res.ok) {
         setSubmitted(true)
       } else {
-        alert(lang === 'id' ? 'Gagal mengirim pesan. Silakan coba lagi.' : 'Failed to send message. Please try again.')
+        setSubmitError(true)
       }
     } catch {
-      alert(lang === 'id' ? 'Gagal mengirim pesan. Silakan coba lagi.' : 'Failed to send message. Please try again.')
+      setSubmitError(true)
     } finally {
       setLoading(false)
     }
@@ -61,7 +69,7 @@ export default function Contact() {
         <div className="text-center mb-14 animate-on-scroll">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.contact.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.contact.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark-800 mb-4">
             {t.contact.h2a}{' '}
@@ -93,7 +101,7 @@ export default function Contact() {
                     <item.icon size={18} className="text-teal-500" />
                   </div>
                   <div>
-                    <div className="text-xs text-gray-400 font-medium mb-0.5">{item.label}</div>
+                    <div className="text-xs text-gray-600 font-medium mb-0.5">{item.label}</div>
                     {item.href ? (
                       <a href={item.href} className="text-dark-800 font-semibold text-sm hover:text-teal-500 transition-colors">
                         {item.value}
@@ -108,7 +116,7 @@ export default function Contact() {
 
             {/* WhatsApp CTA */}
             <div className="animate-on-scroll">
-              <p className="text-xs text-gray-400 mb-2">{t.contact.whatsappLabel}</p>
+              <p className="text-xs text-gray-600 mb-2">{t.contact.whatsappLabel}</p>
               <a
                 href={waUrl}
                 target="_blank"
@@ -149,11 +157,12 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-dark-800 mb-1.5">
+                      <label htmlFor="contact-name" className="block text-sm font-medium text-dark-800 mb-1.5">
                         {lang === 'id' ? 'Nama Lengkap' : 'Full Name'} <span className="text-red-400">*</span>
                       </label>
                       <input
                         name="name"
+                        id="contact-name"
                         required
                         value={form.name}
                         onChange={handleChange}
@@ -162,11 +171,12 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-dark-800 mb-1.5">
+                      <label htmlFor="contact-email" className="block text-sm font-medium text-dark-800 mb-1.5">
                         {lang === 'id' ? 'Alamat Email' : 'Email Address'} <span className="text-red-400">*</span>
                       </label>
                       <input
                         name="email"
+                        id="contact-email"
                         type="email"
                         required
                         value={form.email}
@@ -179,9 +189,10 @@ export default function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-dark-800 mb-1.5">Phone / WhatsApp</label>
+                      <label htmlFor="contact-phone" className="block text-sm font-medium text-dark-800 mb-1.5">Phone / WhatsApp</label>
                       <input
                         name="phone"
+                        id="contact-phone"
                         value={form.phone}
                         onChange={handleChange}
                         placeholder="+62 812 ..."
@@ -189,11 +200,12 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-dark-800 mb-1.5">
+                      <label htmlFor="contact-service" className="block text-sm font-medium text-dark-800 mb-1.5">
                         {lang === 'id' ? 'Layanan yang Dibutuhkan' : 'Service Needed'} <span className="text-red-400">*</span>
                       </label>
                       <select
                         name="service"
+                        id="contact-service"
                         required
                         value={form.service}
                         onChange={handleChange}
@@ -208,11 +220,12 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-dark-800 mb-1.5">
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-dark-800 mb-1.5">
                       {lang === 'id' ? 'Ceritakan Project Anda' : 'Tell Us About Your Project'} <span className="text-red-400">*</span>
                     </label>
                     <textarea
                       name="message"
+                      id="contact-message"
                       required
                       rows={4}
                       value={form.message}
@@ -222,10 +235,37 @@ export default function Contact() {
                     />
                   </div>
 
+                  <label className="flex items-start gap-3 text-sm text-gray-600">
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      required
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-teal-600"
+                    />
+                    <span>
+                      {lang === 'id'
+                        ? 'Saya setuju data ini digunakan untuk menindaklanjuti permintaan konsultasi sesuai'
+                        : 'I agree that this data may be used to follow up my consultation request under the'}{' '}
+                      <Link to="/kebijakan-privasi" className="text-teal-700 font-semibold hover:underline">
+                        {lang === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy'}
+                      </Link>.
+                    </span>
+                  </label>
+
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
+                      {lang === 'id'
+                        ? 'Pesan belum berhasil dikirim. Silakan coba lagi atau hubungi kami melalui WhatsApp.'
+                        : 'Your message could not be sent. Please try again or contact us on WhatsApp.'}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full flex items-center justify-center gap-2 py-4 bg-teal-500 hover:bg-teal-600 disabled:bg-teal-300 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:shadow-teal-500/50 hover:scale-[1.02]"
+                    className="w-full flex items-center justify-center gap-2 py-4 bg-teal-700 hover:bg-teal-800 disabled:bg-teal-300 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:shadow-teal-500/50 hover:scale-[1.02]"
                   >
                     {loading ? (
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

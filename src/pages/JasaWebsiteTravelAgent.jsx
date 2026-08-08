@@ -104,7 +104,7 @@ export default function JasaWebsiteTravelAgent() {
 
           <section className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center mb-16">
             <div>
-              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-5">
+              <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-5">
                 <Plane size={16} /> Travel Website · SEO Ready · WhatsApp Booking
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-dark-800 tracking-tight mb-5">
@@ -114,7 +114,7 @@ export default function JasaWebsiteTravelAgent() {
                 Kami membangun website travel agent yang tidak hanya terlihat profesional, tapi juga membantu calon traveler memahami paket, percaya pada brand, dan lebih cepat menghubungi admin untuk booking.
               </p>
               <div className="flex flex-wrap gap-3 mb-8">
-                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105">
+                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105">
                   Konsultasi Website Travel <ArrowRight size={18} />
                 </a>
                 <Link to="/artikel/jasa-pembuatan-website-yogyakarta" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-teal-50 text-dark-800 hover:text-teal-700 font-bold rounded-xl border border-gray-200 hover:border-teal-200 transition-all duration-200">
@@ -132,7 +132,7 @@ export default function JasaWebsiteTravelAgent() {
             </div>
 
             <div className="bg-white rounded-3xl border border-gray-100 shadow-[0_10px_35px_rgba(0,0,0,0.08)] p-7 sm:p-8">
-              <div className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-3">Output utama</div>
+              <div className="text-sm font-bold text-gray-600 uppercase tracking-widest mb-3">Output utama</div>
               <h2 className="text-2xl font-extrabold text-dark-800 mb-3">Website yang siap dipakai jualan paket tour</h2>
               <p className="text-gray-600 mb-6">Bukan template kosong. Kami susun struktur halaman berdasarkan cara calon traveler membandingkan paket sebelum chat.</p>
               <div className="space-y-4">
@@ -149,7 +149,7 @@ export default function JasaWebsiteTravelAgent() {
           <section className="grid lg:grid-cols-3 gap-6 mb-16">
             {problems.map((problem) => (
               <div key={problem.title} className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
-                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Masalah umum</div>
+                <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-2">Masalah umum</div>
                 <h3 className="text-lg font-extrabold text-dark-800 mb-2">{problem.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{problem.desc}</p>
               </div>
@@ -166,7 +166,7 @@ export default function JasaWebsiteTravelAgent() {
               {features.map(({ icon: Icon, ...feature }) => (
                 <div key={feature.title} className="bg-white rounded-2xl border border-gray-100 p-6">
                   <Icon size={22} className="text-teal-500 mb-4" />
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{feature.kicker}</div>
+                  <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-2">{feature.kicker}</div>
                   <div className="text-base font-extrabold text-dark-800 mb-2">{feature.title}</div>
                   <div className="text-sm text-gray-600 leading-relaxed">{feature.desc}</div>
                 </div>
@@ -183,7 +183,9 @@ export default function JasaWebsiteTravelAgent() {
               {packages.map((pack) => (
                 <div key={pack.name} className={`rounded-3xl border p-7 ${pack.highlight ? 'bg-dark-800 border-dark-700 text-white shadow-xl' : 'bg-white border-gray-100 shadow-sm'}`}>
                   <h3 className={`text-xl font-extrabold mb-2 ${pack.highlight ? 'text-white' : 'text-dark-800'}`}>{pack.name}</h3>
-                  <div className="text-2xl font-extrabold text-teal-500 mb-3">{pack.price}</div>
+                  <div className={`text-2xl font-extrabold mb-3 ${pack.highlight ? 'text-teal-300' : 'text-teal-700'}`}>
+                    {pack.price}
+                  </div>
                   <p className={pack.highlight ? 'text-gray-300 mb-5' : 'text-gray-600 mb-5'}>{pack.desc}</p>
                   <ul className="space-y-2.5 mb-6">
                     {pack.items.map((item) => (
@@ -193,7 +195,7 @@ export default function JasaWebsiteTravelAgent() {
                       </li>
                     ))}
                   </ul>
-                  <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold transition-colors ${pack.highlight ? 'bg-teal-500 hover:bg-teal-600 text-white' : 'bg-gray-50 hover:bg-teal-50 text-dark-800 hover:text-teal-700 border border-gray-200 hover:border-teal-200'}`}>
+                  <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold transition-colors ${pack.highlight ? 'bg-teal-700 hover:bg-teal-800 text-white' : 'bg-gray-50 hover:bg-teal-50 text-dark-800 hover:text-teal-700 border border-gray-200 hover:border-teal-200'}`}>
                     Tanya Paket Ini <ArrowRight size={16} />
                   </a>
                 </div>
@@ -210,7 +212,7 @@ export default function JasaWebsiteTravelAgent() {
                   <div key={item} className="bg-white rounded-xl border border-teal-100 px-4 py-3 font-semibold text-dark-800">{item}</div>
                 ))}
               </div>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-colors">
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-colors">
                 Diskusikan Website Travel <ArrowRight size={16} />
               </a>
             </div>

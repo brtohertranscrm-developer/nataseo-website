@@ -999,10 +999,10 @@ const en = {
       { label: 'Contact', href: '#contact' },
     ],
     resources: [
-      { label: 'Blog', href: '#' },
+      { label: 'Blog', href: '#blog' },
       { label: 'Case Study', href: '#portfolio' },
-      { label: 'SEO Checklist', href: '#' },
-      { label: 'Free Audit', href: '#contact' },
+      { label: 'Free Audit', href: '/free-seo-audit' },
+      { label: 'Privacy Policy', href: '/kebijakan-privasi' },
     ],
     copyright: 'All rights reserved.',
     madeWith: 'Made with',
@@ -1033,26 +1033,22 @@ const en = {
 
   // SEO Audit Page
   audit: {
-    title: 'Free Quick SEO Audit',
-    subtitle: 'Check your website health in seconds',
-    desc: 'Enter your website URL and get a quick overview of your SEO performance, speed, and security.',
+    title: 'Free SEO Audit Request',
+    subtitle: 'An initial audit reviewed by the NataSEO team',
+    desc: 'Send us your website URL. The NataSEO team will review its SEO, performance, mobile experience, and basic security, then contact you on WhatsApp within one business day.',
     urlPlaceholder: 'https://your-website.com',
     namePlaceholder: 'Your Name',
     whatsappPlaceholder: 'Your WhatsApp Number',
-    submitBtn: 'Start Audit Now',
-    scanning: 'Analyzing Website...',
-    scanSteps: ['Checking Speed...', 'Checking Meta Tags...', 'Analyzing Mobile Responsiveness...', 'Generating Report...'],
-    resultTitle: 'Quick Audit Results',
-    resultDesc: 'This is a brief summary of your website performance. For a detailed report and strategic action plan, contact our team.',
-    metrics: {
-      performance: 'Performance & Speed',
-      seo: 'Basic SEO',
-      mobile: 'Mobile Friendly',
-      security: 'Security (SSL)',
-    },
-    ctaTitle: 'Want a Detailed Report & Action Plan?',
-    ctaDesc: 'Our expert team is ready to deep-dive into your website and build a proven SEO strategy to increase your traffic.',
-    ctaBtn: 'Get Our Services',
+    submitBtn: 'Send Audit Request',
+    submitting: 'Sending Request...',
+    consent: 'I agree that this data may be used to follow up my audit request under the',
+    privacyLink: 'Privacy Policy',
+    error: 'Your request could not be sent. Please try again or contact us on WhatsApp.',
+    resultTitle: 'Audit Request Received',
+    resultDesc: 'Thank you. This is not an automated score—the NataSEO team will review your website first so the findings reflect its actual condition.',
+    ctaTitle: 'Need a Faster Response?',
+    ctaDesc: 'Confirm your request on WhatsApp so our team can schedule the review promptly.',
+    ctaBtn: 'Confirm on WhatsApp',
   },
 
   // Audit Landing Page Extra Sections
@@ -1066,9 +1062,9 @@ const en = {
     ],
     faqTitle: 'Frequently Asked Questions',
     faqs: [
-      { q: 'Is this really free?', a: 'Yes, 100% free. You will get an initial performance score at no cost.' },
-      { q: 'What if my score is bad/red?', a: 'Don\'t worry! We will provide actionable recommendations, or you can hire the NataSEO team to fix it for you.' },
-      { q: 'What happens after I fill the form?', a: 'You will instantly see a brief score. Our team will also reach out via WhatsApp to provide a deeper analysis if you want.' },
+      { q: 'Is this really free?', a: 'Yes. The initial audit is free, with no obligation to use NataSEO services.' },
+      { q: 'Is the result generated automatically?', a: 'No. Our team reviews the submitted website so the findings and recommendations match its actual condition.' },
+      { q: 'What happens after I submit the form?', a: 'Our team will review the website and contact you on WhatsApp within one business day.' },
     ]
   },
 }

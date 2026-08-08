@@ -275,7 +275,7 @@ export default function TechStack() {
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.techStack.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.techStack.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-dark-800 mb-4">
             {t.techStack.h2}{' '}
@@ -299,7 +299,7 @@ export default function TechStack() {
               <div className="space-y-6">
                 {cat.sections.map((sec) => (
                   <div key={sec.label}>
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">
+                    <p className="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-4">
                       {sec.label}
                     </p>
                     <div className="flex flex-wrap gap-4">

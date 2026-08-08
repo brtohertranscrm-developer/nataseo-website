@@ -1,14 +1,15 @@
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { useLanguage } from '../contexts/LanguageContext'
 import id from '../translations/id'
 import en from '../translations/en'
 
 const serviceLinks = [
-  { label: 'Web Engine', href: '#services' },
-  { label: 'SEO', href: '#services' },
-  { label: 'Content Writing', href: '#services' },
-  { label: 'Software Solution', href: '#services' },
+  { label: 'Web Engine', href: '/#services' },
+  { label: 'SEO', href: '/#services' },
+  { label: 'Content Writing', href: '/#services' },
+  { label: 'Software Solution', href: '/#services' },
 ]
 
 const SocialIcon = ({ type }) => {
@@ -38,57 +39,15 @@ const SocialIcon = ({ type }) => {
 }
 
 const socials = [
-  { type: 'instagram', href: '#', label: 'Instagram' },
-  { type: 'linkedin', href: '#', label: 'LinkedIn' },
-  { type: 'twitter', href: '#', label: 'X / Twitter' },
-  { type: 'facebook', href: '#', label: 'Facebook' },
+  { type: 'instagram', href: 'https://www.instagram.com/nataseo.asia', label: 'Instagram' },
 ]
 
 export default function Footer() {
   const { lang } = useLanguage()
   const t = lang === 'id' ? id : en
 
-  const scrollTo = href => {
-    const id = href.replace('#', '')
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <footer className="bg-dark-900 text-white">
-      {/* Top: newsletter + cta */}
-      <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-xl font-bold mb-1">
-                {lang === 'id' ? 'Tetap Unggul dari Kompetitor' : 'Stay Ahead of the Competition'}
-              </h3>
-              <p className="text-gray-400 text-sm">
-                {lang === 'id'
-                  ? 'Dapatkan tips SEO mingguan, insight digital marketing, dan berita terbaru.'
-                  : 'Get weekly SEO tips, digital marketing insights, and agency news.'}
-              </p>
-            </div>
-            <form
-              onSubmit={e => e.preventDefault()}
-              className="flex w-full md:w-auto gap-2"
-            >
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="flex-1 md:w-64 px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-400"
-              />
-              <button
-                type="submit"
-                className="px-5 py-3 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl text-sm transition-colors flex items-center gap-1.5 whitespace-nowrap"
-              >
-                {lang === 'id' ? 'Daftar' : 'Subscribe'} <ArrowRight size={14} />
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
@@ -123,6 +82,8 @@ export default function Footer() {
                 <a
                   key={s.label}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="w-9 h-9 bg-white/10 hover:bg-teal-500 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 text-white"
                 >
@@ -134,16 +95,16 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.servicesTitle}</h4>
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.servicesTitle}</h2>
             <ul className="space-y-2.5">
               {serviceLinks.map(item => (
                 <li key={item.label}>
-                  <button
-                    onClick={() => scrollTo(item.href)}
+                  <Link
+                    to={item.href}
                     className="text-gray-400 hover:text-teal-400 text-sm transition-colors text-left"
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -151,16 +112,16 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.companyTitle}</h4>
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.companyTitle}</h2>
             <ul className="space-y-2.5">
               {t.footer.company.map(item => (
                 <li key={item.label}>
-                  <button
-                    onClick={() => scrollTo(item.href)}
+                  <Link
+                    to={item.href.startsWith('#') ? `/${item.href}` : item.href}
                     className="text-gray-400 hover:text-teal-400 text-sm transition-colors text-left"
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -168,16 +129,16 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.resourcesTitle}</h4>
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4">{t.footer.resourcesTitle}</h2>
             <ul className="space-y-2.5">
               {t.footer.resources.map(item => (
                 <li key={item.label}>
-                  <button
-                    onClick={() => scrollTo(item.href)}
+                  <Link
+                    to={item.href.startsWith('#') ? `/${item.href}` : item.href}
                     className="text-gray-400 hover:text-teal-400 text-sm transition-colors text-left"
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -188,10 +149,10 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-500 text-xs text-center sm:text-left">
+          <p className="text-gray-400 text-xs text-center sm:text-left">
             © {new Date().getFullYear()} NataSEO®. {t.footer.copyright}
           </p>
-          <p className="text-gray-500 text-xs">
+          <p className="text-gray-400 text-xs">
             {t.footer.madeWith} ♥ {t.footer.forBusiness}
           </p>
         </div>

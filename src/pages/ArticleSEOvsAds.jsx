@@ -87,7 +87,7 @@ export default function ArticleSEOvsAds() {
       </Helmet>
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-gray-500 hover:text-teal-500 transition-colors text-sm font-medium">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-gray-500 hover:text-teal-700 transition-colors text-sm font-medium">
             <ArrowLeft size={16} />
             {t.article.backBtn}
           </button>
@@ -95,14 +95,14 @@ export default function ArticleSEOvsAds() {
         </div>
       </header>
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
         <Breadcrumb items={[{ label: t.breadcrumb.home, href: '/' }, { label: 'SEO vs Google Ads' }]} />
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-600 rounded-full text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold">
             <Tag size={11} /> SEO
           </span>
-          <span className="flex items-center gap-1 text-gray-400 text-xs"><Calendar size={11} /> 29 April 2026</span>
-          <span className="flex items-center gap-1 text-gray-400 text-xs"><Clock size={11} /> 5 min read</span>
+          <span className="flex items-center gap-1 text-gray-600 text-xs"><Calendar size={11} /> 29 April 2026</span>
+          <span className="flex items-center gap-1 text-gray-600 text-xs"><Clock size={11} /> 5 min read</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-extrabold text-dark-800 leading-tight mb-6">
@@ -157,7 +157,7 @@ export default function ArticleSEOvsAds() {
                 'Anda memiliki konten berkualitas yang bisa menarik pengunjung secara konsisten',
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-teal-500 font-bold mt-0.5 flex-shrink-0">✓</span>
+                  <span className="text-teal-700 font-bold mt-0.5 flex-shrink-0">✓</span>
                   {item}
                 </li>
               ))}
@@ -195,7 +195,7 @@ export default function ArticleSEOvsAds() {
                   'Jangka panjang: SEO menjadi sumber traffic utama dengan biaya jauh lebih rendah',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                    <span className="text-teal-500 font-bold flex-shrink-0">{i + 1}.</span>
+                    <span className="text-teal-700 font-bold flex-shrink-0">{i + 1}.</span>
                     {item}
                   </li>
                 ))}
@@ -210,19 +210,19 @@ export default function ArticleSEOvsAds() {
 
           <div className="bg-gradient-to-br from-dark-800 to-dark-700 rounded-2xl p-8 text-center mt-10">
             <h3 className="text-white text-xl font-bold mb-2">Bingung Harus Mulai dari Mana?</h3>
-            <p className="text-gray-400 text-sm mb-6">Konsultasikan strategi digital marketing bisnis Anda dengan tim NataSEO. Gratis, tanpa komitmen.</p>
+            <p className="text-gray-600 text-sm mb-6">Konsultasikan strategi digital marketing bisnis Anda dengan tim NataSEO. Gratis, tanpa komitmen.</p>
             <button
               onClick={() => { navigate('/'); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 300) }}
-              className="px-7 py-3 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-all duration-200 hover:scale-105"
+              className="px-7 py-3 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl transition-all duration-200 hover:scale-105"
             >
               Konsultasi Gratis Sekarang
             </button>
           </div>
           <RelatedArticles currentSlug="/artikel/seo-vs-google-ads" />
         </div>
-      </article>
+      </main>
 
-      <div className="border-t border-gray-100 py-6 text-center text-gray-400 text-sm">
+      <div className="border-t border-gray-100 py-6 text-center text-gray-600 text-sm">
         © {new Date().getFullYear()} NataSEO®. All rights reserved.
       </div>
     </div>

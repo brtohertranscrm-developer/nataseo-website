@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { ArrowLeft, Search, CheckCircle2, ChevronRight, Activity, Smartphone, Lock, Globe } from 'lucide-react'
+import { ArrowLeft, Search, CheckCircle2, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 import id from '../translations/id'
@@ -16,85 +16,57 @@ export default function FreeSEOAudit() {
   const [url, setUrl] = useState('')
   const [name, setName] = useState('')
   const [whatsapp, setWhatsapp] = useState('')
-  const [status, setStatus] = useState('idle') // idle, scanning, result
-  const [scanStep, setScanStep] = useState(0)
+  const [consent, setConsent] = useState(false)
+  const [status, setStatus] = useState('idle')
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const mockMetrics = [
-    { key: 'performance', icon: Activity, score: 63, status: 'warning' },
-    { key: 'seo', icon: Globe, score: 71, status: 'warning' },
-    { key: 'mobile', icon: Smartphone, score: 86, status: 'success' },
-    { key: 'security', icon: Lock, score: 92, status: 'success' },
-  ]
-
-  useEffect(() => {
-    let interval
-    if (status === 'scanning') {
-      interval = setInterval(() => {
-        setScanStep((prev) => {
-          if (prev >= t.audit.scanSteps.length - 1) {
-            clearInterval(interval)
-            setTimeout(() => setStatus('result'), 1000)
-            return prev
-          }
-          return prev + 1
-        })
-      }, 1500)
-    }
-    return () => clearInterval(interval)
-  }, [status, t.audit.scanSteps.length])
-
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!url || !name || !whatsapp) return
-    
-    setStatus('scanning')
-    setScanStep(0)
+    if (!url || !name || !whatsapp || !consent) return
+    setStatus('submitting')
 
-    // Silently send lead data to Formspree
     try {
-      await fetch('https://formspree.io/f/maqvwvlz', {
+      const response = await fetch('https://formspree.io/f/maqvwvlz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: name,
+          name,
           phone: whatsapp,
           email: 'Tidak diisi (Lead dari SEO Audit)',
-          service: 'Free SEO Audit Lead',
-          message: `Meminta laporan detail SEO Audit untuk website: ${url}`
+          website: url,
+          service: 'Permintaan Audit SEO Gratis',
+          consent: 'Setuju dihubungi terkait permintaan audit',
+          message: `Meminta audit awal untuk website: ${url}`,
         }),
       })
-    } catch (error) {
-      // Ignore errors silently so user flow is not interrupted
-      console.error('Failed to send lead data', error)
+      if (!response.ok) throw new Error('Form submission failed')
+      setStatus('success')
+    } catch {
+      setStatus('error')
     }
   }
 
   const handleWhatsAppClick = () => {
     const text = encodeURIComponent(`Halo NataSEO, saya ${name}. Saya baru saja melakukan Free SEO Audit untuk website saya: ${url}. Saya ingin mendapatkan laporan detail dan rekomendasi perbaikannya.`)
-    window.open(`https://wa.me/6281329598263?text=${text}`, '_blank')
-  }
-
-  const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-500'
-    if (score >= 50) return 'text-yellow-500'
-    return 'text-red-500'
-  }
-
-  const getScoreBg = (score) => {
-    if (score >= 80) return 'bg-green-500'
-    if (score >= 50) return 'bg-yellow-500'
-    return 'bg-red-500'
+    window.open(`https://wa.me/6285159966646?text=${text}`, '_blank', 'noopener,noreferrer')
   }
 
   return (
     <div className="min-h-screen bg-white">
       <Helmet>
-        <title>{t.audit.title} | NataSEO</title>
+        <title>{`${t.audit.title} | NataSEO`}</title>
         <meta name="description" content={t.audit.desc} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://nataseo.asia/free-seo-audit" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${t.audit.title} | NataSEO`} />
+        <meta property="og:description" content={t.audit.desc} />
+        <meta property="og:url" content="https://nataseo.asia/free-seo-audit" />
+        <meta property="og:image" content="https://nataseo.asia/og-image.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
       <Navbar />
@@ -114,13 +86,12 @@ export default function FreeSEOAudit() {
           </Link>
 
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
               <Search size={16} />
               {t.audit.subtitle}
             </div>
             <h1 className="text-4xl lg:text-5xl font-extrabold text-dark-800 tracking-tight mb-6">
-              {t.audit.title.split('SEO Gratis')[0]}
-              <span className="text-teal-500">SEO Gratis</span>
+              {t.audit.title}
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               {t.audit.desc}
@@ -128,11 +99,13 @@ export default function FreeSEOAudit() {
           </div>
 
           <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-100 relative overflow-hidden">
-            {status === 'idle' && (
+            {status !== 'success' && (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">URL Website</label>
+                  <label htmlFor="audit-url" className="block text-sm font-medium text-gray-700 mb-2">URL Website</label>
                   <input
+                    id="audit-url"
+                    name="website"
                     type="url"
                     required
                     value={url}
@@ -143,8 +116,10 @@ export default function FreeSEOAudit() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Nama</label>
+                    <label htmlFor="audit-name" className="block text-sm font-medium text-gray-700 mb-2">Nama</label>
                     <input
+                      id="audit-name"
+                      name="name"
                       type="text"
                       required
                       value={name}
@@ -154,8 +129,10 @@ export default function FreeSEOAudit() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
+                    <label htmlFor="audit-whatsapp" className="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
                     <input
+                      id="audit-whatsapp"
+                      name="whatsapp"
                       type="tel"
                       required
                       value={whatsapp}
@@ -165,33 +142,39 @@ export default function FreeSEOAudit() {
                     />
                   </div>
                 </div>
+                <label className="flex items-start gap-3 text-sm text-gray-600">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-teal-600"
+                  />
+                  <span>
+                    {t.audit.consent}{' '}
+                    <Link to="/kebijakan-privasi" className="text-teal-700 font-semibold hover:underline">
+                      {t.audit.privacyLink}
+                    </Link>.
+                  </span>
+                </label>
+                {status === 'error' && (
+                  <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
+                    {t.audit.error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="w-full py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 hover:shadow-teal-500/50 transition-all flex items-center justify-center gap-2 text-lg"
+                  disabled={status === 'submitting'}
+                  className="w-full py-4 bg-teal-700 hover:bg-teal-800 disabled:bg-teal-300 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 transition-all flex items-center justify-center gap-2 text-lg"
                 >
                   <Search size={22} />
-                  {t.audit.submitBtn}
+                  {status === 'submitting' ? t.audit.submitting : t.audit.submitBtn}
                 </button>
               </form>
             )}
 
-            {status === 'scanning' && (
-              <div className="text-center py-12">
-                <div className="relative w-32 h-32 mx-auto mb-8">
-                  <div className="absolute inset-0 border-4 border-teal-100 rounded-full"></div>
-                  <div className="absolute inset-0 border-4 border-teal-500 rounded-full border-t-transparent animate-spin"></div>
-                  <Search size={40} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-teal-500" />
-                </div>
-                <h3 className="text-2xl font-bold text-dark-800 mb-4">{t.audit.scanning}</h3>
-                <div className="h-8 flex items-center justify-center">
-                  <p className="text-gray-500 font-medium animate-pulse">
-                    {t.audit.scanSteps[scanStep]}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {status === 'result' && (
+            {status === 'success' && (
               <div className="animate-fade-in">
                 <div className="text-center mb-10">
                   <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -201,39 +184,12 @@ export default function FreeSEOAudit() {
                   <p className="text-gray-600">{t.audit.resultDesc}</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-                  {mockMetrics.map((metric, idx) => {
-                    const Icon = metric.icon
-                    return (
-                      <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center">
-                              <Icon size={20} className="text-gray-600" />
-                            </div>
-                            <span className="font-semibold text-gray-700">{t.audit.metrics[metric.key]}</span>
-                          </div>
-                          <span className={`text-2xl font-bold ${getScoreColor(metric.score)}`}>
-                            {metric.score}/100
-                          </span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2.5">
-                          <div
-                            className={`h-2.5 rounded-full ${getScoreBg(metric.score)}`}
-                            style={{ width: `${metric.score}%` }}
-                          ></div>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-
                 <div className="bg-teal-50 rounded-2xl p-8 border border-teal-100 text-center">
                   <h4 className="text-xl font-bold text-dark-800 mb-3">{t.audit.ctaTitle}</h4>
                   <p className="text-gray-600 mb-6">{t.audit.ctaDesc}</p>
                   <button
                     onClick={handleWhatsAppClick}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 transition-all hover:scale-105"
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 transition-all hover:scale-105"
                   >
                     {t.audit.ctaBtn}
                     <ChevronRight size={20} />
@@ -269,7 +225,7 @@ export default function FreeSEOAudit() {
               <div className="space-y-4">
                 {t.auditLanding.faqs.map((faq, i) => (
                   <div key={i} className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-                    <h4 className="text-lg font-bold text-dark-800 mb-2">{faq.q}</h4>
+                    <h3 className="text-lg font-bold text-dark-800 mb-2">{faq.q}</h3>
                     <p className="text-gray-600">{faq.a}</p>
                   </div>
                 ))}

@@ -15,9 +15,9 @@ const ALL_ARTICLES = [
 ]
 
 const TAG_COLORS = {
-  'SEO':     'bg-teal-50 text-teal-600',
-  'SEO Lokal': 'bg-teal-50 text-teal-600',
-  'Web':     'bg-gold-50 text-gold-600',
+  'SEO':     'bg-teal-50 text-teal-700',
+  'SEO Lokal': 'bg-teal-50 text-teal-700',
+  'Web':     'bg-gold-50 text-gold-700',
   'Content': 'bg-purple-50 text-purple-600',
   'Software':'bg-blue-50 text-blue-600',
 }
@@ -50,7 +50,7 @@ export default function RelatedArticles({ currentSlug }) {
             <p className="text-sm font-medium text-dark-800 leading-snug group-hover:text-teal-600 transition-colors">
               {article.title}
             </p>
-            <span className="inline-flex items-center gap-1 text-xs text-teal-500 mt-2 font-medium">
+            <span className="inline-flex items-center gap-1 text-xs text-teal-700 mt-2 font-medium">
               {t.related.readMore} <ArrowRight size={11} />
             </span>
           </Link>

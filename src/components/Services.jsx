@@ -11,7 +11,7 @@ const serviceColors = ['teal', 'gold', 'teal', 'gold']
 const colorMap = {
   teal: {
     icon: 'bg-teal-50 text-teal-500',
-    badge: 'bg-teal-500 text-white',
+    badge: 'bg-teal-700 text-white',
     border: 'border-teal-100 hover:border-teal-300',
     check: 'text-teal-500',
     btn: 'text-teal-600 hover:text-teal-700',
@@ -56,7 +56,7 @@ export default function Services() {
         <div className="text-center mb-16 animate-on-scroll">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.services.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.services.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark-800 mb-4">
             {t.services.h2a}{' '}
@@ -126,7 +126,7 @@ export default function Services() {
             </div>
             <Link
               to="/jasa-seo-yogyakarta"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-colors shadow-sm shadow-teal-500/25 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-colors shadow-sm shadow-teal-500/25 whitespace-nowrap"
             >
               {t.services.seoYkCtaBtn} <ArrowRight size={16} />
             </Link>

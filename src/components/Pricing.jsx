@@ -54,7 +54,7 @@ export default function Pricing() {
         <div className="text-center mb-14 animate-on-scroll">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.pricing.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.pricing.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark-800 mb-4">
             {t.pricing.h2a}{' '}
@@ -85,7 +85,7 @@ export default function Pricing() {
                 {/* Most popular badge */}
                 {isHighlight && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 bg-teal-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md">
+                    <span className="inline-flex items-center gap-1 bg-teal-700 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md">
                       <Star size={11} className="fill-white" />
                       {lang === 'id' ? 'Paling Diminati' : 'Most Popular'}
                     </span>
@@ -158,7 +158,7 @@ export default function Pricing() {
                     onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                     className={`w-full py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
                       isHighlight
-                        ? 'bg-teal-500 hover:bg-teal-400 text-white shadow-lg shadow-teal-500/30 hover:scale-[1.02]'
+                        ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-lg shadow-teal-500/30 hover:scale-[1.02]'
                         : 'bg-gray-50 hover:bg-teal-50 text-dark-800 hover:text-teal-600 border border-gray-200 hover:border-teal-200'
                     }`}
                   >
@@ -178,7 +178,7 @@ export default function Pricing() {
           </div>
           <button
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="flex-shrink-0 inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105 text-sm whitespace-nowrap"
+            className="flex-shrink-0 inline-flex items-center gap-2 px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105 text-sm whitespace-nowrap"
           >
             {t.pricing.ctaBtn}
             <ArrowRight size={16} />

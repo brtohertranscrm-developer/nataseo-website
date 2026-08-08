@@ -34,10 +34,38 @@ const JasaSEOTravelAgent = lazy(() => import('./pages/JasaSEOTravelAgent'))
 const JasaSEORentalKendaraan = lazy(() => import('./pages/JasaSEORentalKendaraan'))
 const JasaSEOHotel = lazy(() => import('./pages/JasaSEOHotel'))
 const JasaWebsiteTravelAgent = lazy(() => import('./pages/JasaWebsiteTravelAgent'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 const HOME_TITLE = 'NataSEO® — Web Engine · SEO · Content Writing · Software Solution'
 const HOME_DESC = 'NataSEO adalah digital agency berbasis di Yogyakarta, Indonesia. Kami membantu bisnis berkembang secara online melalui web development, SEO, content writing, dan software solution.'
 const HOME_URL = 'https://nataseo.asia'
+const HOME_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'NataSEO',
+  url: HOME_URL,
+  logo: `${HOME_URL}/favicon.svg`,
+  image: `${HOME_URL}/og-image.webp`,
+  description: HOME_DESC,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Yogyakarta',
+    addressRegion: 'DI Yogyakarta',
+    addressCountry: 'ID',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+62-851-5996-6646',
+    contactType: 'customer service',
+    email: 'hello@pandupradana.my.id',
+    availableLanguage: ['Indonesian', 'English'],
+  },
+  founder: { '@type': 'Person', name: 'Pandu Pradana' },
+  sameAs: ['https://www.instagram.com/nataseo.asia'],
+  priceRange: '$$',
+  areaServed: { '@type': 'Country', name: 'Indonesia' },
+}
 
 function HomePage() {
   return (
@@ -45,6 +73,7 @@ function HomePage() {
       <Helmet>
         <title>{HOME_TITLE}</title>
         <meta name="description" content={HOME_DESC} />
+        <meta name="robots" content="index, follow" />
         <link rel="canonical" href={HOME_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={HOME_TITLE} />
@@ -56,20 +85,23 @@ function HomePage() {
         <meta name="twitter:title" content={HOME_TITLE} />
         <meta name="twitter:description" content={HOME_DESC} />
         <meta name="twitter:image" content="https://nataseo.asia/og-image.webp" />
+        <script type="application/ld+json">{JSON.stringify(HOME_SCHEMA)}</script>
       </Helmet>
       <Navbar />
-      <Hero />
-      <FreeAuditBanner />
-      <Services />
-      <TechStack />
-      <About />
-      <Portfolio />
-      <Process />
-      <Testimonials />
-      <Pricing />
-      <Blog />
-      <FAQ />
-      <Contact />
+      <main>
+        <Hero />
+        <FreeAuditBanner />
+        <Services />
+        <TechStack />
+        <About />
+        <Portfolio />
+        <Process />
+        <Testimonials />
+        <Pricing />
+        <Blog />
+        <FAQ />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>
@@ -104,6 +136,8 @@ export default function App() {
         <Route path="/artikel/cara-daftar-google-business-profile" element={<ArticleGBP />} />
         <Route path="/artikel/seo-vs-google-ads" element={<ArticleSEOvsAds />} />
         <Route path="/artikel/biaya-jasa-seo-indonesia" element={<ArticleHargaSEO />} />
+        <Route path="/kebijakan-privasi" element={<PrivacyPolicy />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
   )

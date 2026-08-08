@@ -87,7 +87,7 @@ export default function ArticleHargaSEO() {
       </Helmet>
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-gray-500 hover:text-teal-500 transition-colors text-sm font-medium">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-gray-500 hover:text-teal-700 transition-colors text-sm font-medium">
             <ArrowLeft size={16} />
             {t.article.backBtn}
           </button>
@@ -95,14 +95,14 @@ export default function ArticleHargaSEO() {
         </div>
       </header>
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
         <Breadcrumb items={[{ label: t.breadcrumb.home, href: '/' }, { label: 'Biaya Jasa SEO' }]} />
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-600 rounded-full text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold">
             <Tag size={11} /> SEO
           </span>
-          <span className="flex items-center gap-1 text-gray-400 text-xs"><Calendar size={11} /> 29 April 2026</span>
-          <span className="flex items-center gap-1 text-gray-400 text-xs"><Clock size={11} /> 5 min read</span>
+          <span className="flex items-center gap-1 text-gray-600 text-xs"><Calendar size={11} /> 29 April 2026</span>
+          <span className="flex items-center gap-1 text-gray-600 text-xs"><Clock size={11} /> 5 min read</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-extrabold text-dark-800 leading-tight mb-6">
@@ -152,14 +152,14 @@ export default function ArticleHargaSEO() {
                   <ul className="space-y-1">
                     {tier.includes.map((item, j) => (
                       <li key={j} className="flex items-center gap-2 text-sm text-gray-600">
-                        <span className="text-teal-500">✓</span> {item}
+                        <span className="text-teal-700">✓</span> {item}
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
             </div>
-            <p className="text-gray-400 text-xs mt-3">*Harga di atas adalah estimasi pasar umum. Harga aktual bervariasi tergantung kebutuhan spesifik bisnis Anda.</p>
+            <p className="text-gray-600 text-xs mt-3">*Harga di atas adalah estimasi pasar umum. Harga aktual bervariasi tergantung kebutuhan spesifik bisnis Anda.</p>
           </section>
 
           <section>
@@ -187,19 +187,19 @@ export default function ArticleHargaSEO() {
 
           <div className="bg-gradient-to-br from-dark-800 to-dark-700 rounded-2xl p-8 text-center mt-10">
             <h3 className="text-white text-xl font-bold mb-2">Ingin Tahu Harga SEO untuk Bisnis Anda?</h3>
-            <p className="text-gray-400 text-sm mb-6">NataSEO menawarkan harga yang transparan dan kompetitif. Hubungi kami untuk mendapat penawaran yang disesuaikan.</p>
+            <p className="text-gray-600 text-sm mb-6">NataSEO menawarkan harga yang transparan dan kompetitif. Hubungi kami untuk mendapat penawaran yang disesuaikan.</p>
             <button
               onClick={() => { navigate('/'); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 300) }}
-              className="px-7 py-3 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-all duration-200 hover:scale-105"
+              className="px-7 py-3 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl transition-all duration-200 hover:scale-105"
             >
               Minta Penawaran Gratis
             </button>
           </div>
           <RelatedArticles currentSlug="/artikel/biaya-jasa-seo-indonesia" />
         </div>
-      </article>
+      </main>
 
-      <div className="border-t border-gray-100 py-6 text-center text-gray-400 text-sm">
+      <div className="border-t border-gray-100 py-6 text-center text-gray-600 text-sm">
         © {new Date().getFullYear()} NataSEO®. All rights reserved.
       </div>
     </div>

@@ -68,7 +68,7 @@ export default function About() {
           <div>
             <div className="animate-on-scroll inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
               <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-              <span className="text-teal-600 text-sm font-semibold">{t.about.badge}</span>
+              <span className="text-teal-700 text-sm font-semibold">{t.about.badge}</span>
             </div>
 
             <h2 className="animate-on-scroll text-3xl sm:text-4xl font-extrabold text-dark-800 mb-5 leading-tight">
@@ -94,7 +94,7 @@ export default function About() {
 
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="animate-on-scroll inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
+              className="animate-on-scroll inline-flex items-center gap-2 px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
             >
               {t.about.cta}
             </button>

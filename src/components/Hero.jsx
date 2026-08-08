@@ -90,24 +90,6 @@ export default function Hero() {
   const { lang } = useLanguage()
   const t = lang === 'id' ? id : en
 
-  useEffect(() => {
-    const targets = [
-      { el: document.getElementById('stat-1'), target: 4, suffix: '' },
-      { el: document.getElementById('stat-2'), target: 100, suffix: '%' },
-      { el: document.getElementById('stat-3'), target: 24, suffix: 'h' },
-    ]
-    targets.forEach(({ el, target, suffix }) => {
-      if (!el) return
-      let count = 0
-      const step = target / 60
-      const timer = setInterval(() => {
-        count = Math.min(count + step, target)
-        el.textContent = Math.floor(count) + suffix
-        if (count >= target) clearInterval(timer)
-      }, 25)
-    })
-  }, [])
-
   const scrollToServices = () =>
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
   const scrollToContact = () =>
@@ -155,7 +137,7 @@ export default function Hero() {
             <div className="flex flex-wrap gap-4 mb-12">
               <button
                 onClick={scrollToContact}
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/30 hover:shadow-teal-400/50 hover:scale-105"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/30 hover:shadow-teal-400/50 hover:scale-105"
               >
                 {t.hero.cta1}
                 <ArrowRight size={18} />
@@ -171,17 +153,17 @@ export default function Hero() {
 
             <div className="flex flex-wrap gap-8">
               <div>
-                <div className="text-3xl font-bold text-white" id="stat-1">0</div>
+                <div className="text-3xl font-bold text-white">4</div>
                 <div className="text-gray-400 text-sm mt-1">{t.hero.stat1}</div>
               </div>
               <div className="w-px bg-white/10" />
               <div>
-                <div className="text-3xl font-bold text-white" id="stat-2">0%</div>
+                <div className="text-3xl font-bold text-white">100%</div>
                 <div className="text-gray-400 text-sm mt-1">{t.hero.stat2}</div>
               </div>
               <div className="w-px bg-white/10" />
               <div>
-                <div className="text-3xl font-bold text-white" id="stat-3">0h</div>
+                <div className="text-3xl font-bold text-white">24h</div>
                 <div className="text-gray-400 text-sm mt-1">{t.hero.stat3}</div>
               </div>
             </div>

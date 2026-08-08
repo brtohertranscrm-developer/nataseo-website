@@ -99,7 +99,7 @@ export default function Process() {
             </p>
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/30 hover:scale-105"
+              className="px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/30 hover:scale-105"
             >
               {t.process.ctaBtn} →
             </button>

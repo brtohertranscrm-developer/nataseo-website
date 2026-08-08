@@ -16,7 +16,7 @@ const colorMap = {
     mockupAccent: 'bg-blue-400/30',
   },
   teal: {
-    badge: 'bg-teal-50 text-teal-600 border-teal-100',
+    badge: 'bg-teal-50 text-teal-700 border-teal-100',
     service: 'bg-teal-500',
     accent: 'text-teal-500',
     border: 'border-teal-100',
@@ -141,7 +141,7 @@ export default function Portfolio() {
         <div className="text-center mb-14 animate-on-scroll">
           <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-4">
             <span className="w-1.5 h-1.5 bg-teal-500 rounded-full" />
-            <span className="text-teal-600 text-sm font-semibold">{t.portfolio.badge}</span>
+            <span className="text-teal-700 text-sm font-semibold">{t.portfolio.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark-800 mb-4">
             {t.portfolio.h2a}{' '}
@@ -253,7 +253,7 @@ export default function Portfolio() {
           <p className="text-gray-500 text-sm mb-5">{t.portfolio.ctaDesc}</p>
           <button
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:scale-105"
           >
             {t.portfolio.cta}
             <ArrowRight size={16} />

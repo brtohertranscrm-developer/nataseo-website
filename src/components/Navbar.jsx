@@ -65,7 +65,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <button onClick={() => scrollTo('#home')} className="flex-shrink-0 flex items-center">
+          <button type="button" aria-label={lang === 'id' ? 'Kembali ke Beranda' : 'Back to Home'} onClick={() => scrollTo('#home')} className="flex-shrink-0 flex items-center">
             <Logo size="md" white={isDarkBg} />
           </button>
 
@@ -92,6 +92,8 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             {/* Language toggle */}
             <button
+              type="button"
+              aria-label={lang === 'id' ? 'Ganti bahasa ke Inggris' : 'Switch language to Indonesian'}
               onClick={toggle}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all duration-200 ${
                 !isDarkBg
@@ -103,7 +105,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => scrollTo('#contact')}
-              className="px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:shadow-teal-500/50 hover:scale-105"
+              className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-md shadow-teal-500/30 hover:shadow-teal-500/50 hover:scale-105"
             >
               {t.nav.cta}
             </button>
@@ -111,6 +113,10 @@ export default function Navbar() {
 
           {/* Mobile menu toggle */}
           <button
+            type="button"
+            aria-label={open ? (lang === 'id' ? 'Tutup menu' : 'Close menu') : (lang === 'id' ? 'Buka menu' : 'Open menu')}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
             className={`md:hidden p-2 rounded-lg transition-colors ${
               !isDarkBg ? 'text-dark-800 hover:bg-gray-100' : 'text-white hover:bg-white/10'
@@ -123,6 +129,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-navigation"
         className={`md:hidden transition-all duration-300 overflow-hidden ${
           open ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
@@ -146,7 +153,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => scrollTo('#contact')}
-              className="flex-1 py-3 bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold rounded-xl transition-colors"
+              className="flex-1 py-3 bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold rounded-xl transition-colors"
             >
               {t.nav.cta}
             </button>

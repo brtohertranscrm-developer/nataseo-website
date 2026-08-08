@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -67,6 +65,22 @@
   .section-padding {
     padding-top: 5rem;
     padding-bottom: 5rem;
+  }
+  .legal-content h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: #1C2B3A;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .legal-content p {
+    margin-top: 0.75rem;
+    color: #4b5563;
+    line-height: 1.8;
+  }
+  .legal-content a {
+    color: #06736a;
+    font-weight: 600;
   }
 }
 
