@@ -25,3 +25,7 @@ dist-server
 *.sw?
 .vercel
 .env*.local
+
+# Private monitoring state
+monitor/__pycache__/
+monitor.sqlite3*

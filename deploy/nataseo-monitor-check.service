@@ -1,0 +1,16 @@
+[Unit]
+Description=Periksa website dan jadwal perpanjangan NataSEO
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=nataseo-monitor
+StateDirectory=nataseo-monitor
+WorkingDirectory=/opt/nataseo-monitor
+EnvironmentFile=/etc/nataseo-monitor.env
+Environment=MONITOR_DB=/var/lib/nataseo-monitor/data.sqlite3
+ExecStart=/usr/bin/python3 jobs.py
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
