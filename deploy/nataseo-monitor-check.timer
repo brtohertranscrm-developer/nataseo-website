@@ -1,0 +1,10 @@
+[Unit]
+Description=Jadwal monitoring NataSEO
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=5min
+Unit=nataseo-monitor-check.service
+
+[Install]
+WantedBy=timers.target

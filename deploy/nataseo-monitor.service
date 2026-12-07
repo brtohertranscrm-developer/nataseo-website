@@ -1,0 +1,19 @@
+[Unit]
+Description=NataSEO Project Monitor
+After=network.target
+
+[Service]
+DynamicUser=yes
+User=nataseo-monitor
+StateDirectory=nataseo-monitor
+WorkingDirectory=/opt/nataseo-monitor
+EnvironmentFile=/etc/nataseo-monitor.env
+Environment=MONITOR_DB=/var/lib/nataseo-monitor/data.sqlite3
+ExecStart=/usr/bin/gunicorn --bind 127.0.0.1:8765 --workers 2 --access-logfile - app:app
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
